@@ -1,0 +1,31 @@
+Single Purpose
+Line Saver lets a person mark the exact sentence where they stopped reading an online article and later jump back to that spot. Saved spots are kept in a simple list stored locally in the browser.
+storage
+
+Storage
+Used to save the user's list of reading spots — the page URL, title, the selected sentence, and a timestamp — locally via chrome.storage.local, so the list persists between sessions. No data is sent anywhere.
+contextMenus
+
+Contxt Menus
+Adds a single right-click menu item, "Add to Line Saver," so the user can save their current reading spot directly from the page they are reading.
+scripting
+
+Scripting
+Used to run a small script on the article page at two moments: when saving, to read the current scroll position; and when reopening a saved article, to find the saved sentence, scroll to it, and briefly highlight it. No page content is collected or transmitted.
+tabs
+
+Tabs
+Used to open a saved article in a new tab and to read the active tab's URL and title when the user saves a spot, so each entry can be labeled and reopened correctly.
+Host permissions (<all_urls>)
+
+Host Permissions (<all_urls>)
+Line Saver lets users save a reading spot on any website that hosts articles, so the extension cannot know in advance which sites will be used. Broad host access is required so it can read the scroll position and locate the saved sentence, then scroll to it, on whichever page the user chooses to save and revisit. It is used only to return the user to their own saved spot; it does not read, collect, or transmit page content.
+"Are you using remote code?"
+
+"Are you using remote code?"
+No. All JavaScript is included in the extension package; nothing is loaded from a remote server.
+Data usage / privacy practices section
+
+
+I declare that the extension does not collect or use any of the listed data types, and check the certifications that you do not sell or transfer user data, do not use it for purposes unrelated to the single purpose, and do not use it to determine creditworthiness or for lending. This matches reality since nothing leaves the device.
+Two tips that smooth the <all_urls> review: the description and justifications above all say the same thing in plain language (reviewers cross-check those), and the privacy policy reinforces that data stays local — consistency across those three is what tends to move broad-permission reviews along. If you'd rather narrow the permission to reduce scrutiny, the realistic option is activeTab plus scripting for the save action, but the reopen-and-scroll step genuinely needs host access to arbitrary pages, so <all_urls> is hard to avoid with the current design — worth knowing rather than discovering mid-review.
